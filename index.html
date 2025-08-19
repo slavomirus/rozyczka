@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kwiaciarnia Różyczka</title>
+    <!-- Tailwind CSS z CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Ustawienie czcionki Inter dla całego dokumentu */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Customowe style, jeśli potrzebne */
+        .banner {
+            background-image: url('https://placehold.co/1200x400/F0B2C9/ffffff?text=Witamy+w+Kwiaciarni+R%C3%B3%C5%BCyczka');
+            background-size: cover;
+            background-position: center;
+        }
+        .kafelek-kwiatu {
+            transition: transform 0.2s;
+        }
+        .kafelek-kwiatu:hover {
+            transform: translateY(-5px);
+        }
+        /* Style dla przycisków plus/minus */
+        .przycisk-ilosc {
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Nagłówek -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 md:py-6 flex justify-between items-center">
+            <h1 class="text-3xl font-bold text-pink-600">Kwiaciarnia Różyczka</h1>
+            <div class="text-xl font-semibold text-gray-700">
+                Kwota bukietu: <span id="kwota-bukietu" class="text-pink-600">0.00 zł</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Baner z przywitaniem -->
+    <div class="banner bg-pink-300 text-white py-20 md:py-32 flex items-center justify-center text-center">
+        <div class="bg-black bg-opacity-40 p-6 md:p-10 rounded-xl shadow-lg">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4">Twój świat kwiatów</h2>
+            <p class="text-lg md:text-xl font-light">
+                Stwórz bukiet swoich marzeń z najpiękniejszych kwiatów.
+            </p>
+        </div>
+    </div>
+
+    <!-- Sekcja Stwórz bukiet -->
+    <main class="container mx-auto px-4 py-12 md:py-20">
+        <h2 class="text-4xl md:text-5xl font-bold text-center text-pink-600 mb-10">Stwórz bukiet</h2>
+        
+        <div id="lista-kwiatow" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Kafelki kwiatów będą generowane przez JavaScript -->
+        </div>
+    </main>
+
+    <!-- Sekcja z mapą -->
+    <section class="bg-white py-12 md:py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl md:text-5xl font-bold text-center text-pink-600 mb-10">Odwiedź nas</h2>
+            <div class="bg-gray-200 rounded-xl overflow-hidden shadow-lg border border-gray-300">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.354148093116!2d18.59960711585863!3d54.37215899276497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fd73a2157778b3%3A0xcf958f2372d62d2a!2sKwiaciarnia%20R%C3%B3%C5%BCyczka!5e0!3m2!1spl!2spl!4v1678224567890!5m2!1spl!2spl" 
+                    width="100%" 
+                    height="450" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer class="bg-gray-900 text-gray-300 py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>© 2024 Kwiaciarnia Różyczka. Wszelkie prawa zastrzeżone.</p>
+            <p>Adres: ul. Kwiatowa 12, Gdańsk | Telefon: +48 123 456 789</p>
+        </div>
+    </footer>
+
+    <!-- Skrypt do obsługi logiki strony -->
+    <script>
+        // Cennik kwiatów w złotówkach
+        const cennik = {
+            roza: 6.50,
+            gipsowka: 4.00,
+            margaretka: 3.00,
+            tulipan: 5.50,
+            lilia: 8.00,
+            eukaliptus: 7.00
+        };
+
+        // Obiekt przechowujący aktualną ilość każdego kwiatu
+        const ilosci = {
+            roza: 0,
+            gipsowka: 0,
+            margaretka: 0,
+            tulipan: 0,
+            lilia: 0,
+            eukaliptus: 0
+        };
+        
+        // Funkcja do aktualizacji kwoty całkowitej
+        function aktualizujKwote() {
+            let suma = 0;
+            // Iteracja przez wszystkie kwiaty i obliczenie sumy
+            for (const kwiat in ilosci) {
+                suma += ilosci[kwiat] * cennik[kwiat];
+            }
+            // Wyświetlenie nowej kwoty z dwoma miejscami po przecinku
+            document.getElementById('kwota-bukietu').textContent = `${suma.toFixed(2)} zł`;
+        }
+        
+        // Funkcja do tworzenia kafelek kwiatów
+        function stworzKafelki() {
+            const listaKwiatowDiv = document.getElementById('lista-kwiatow');
+            
+            // Definicje kwiatów i ich opisów
+            const kwiaty = [
+                { id: 'roza', nazwa: 'Róża', opis: 'Klasyczna i elegancka róża.' },
+                { id: 'gipsowka', nazwa: 'Gipsówka', opis: 'Delikatne, białe kwiatuszki.' },
+                { id: 'margaretka', nazwa: 'Margaretka', opis: 'Prosty, uroczy polny kwiat.' },
+                { id: 'tulipan', nazwa: 'Tulipan', opis: 'Symbol wiosny w wielu kolorach.' },
+                { id: 'lilia', nazwa: 'Lilia', opis: 'Egzotyczny i pachnący kwiat.' },
+                { id: 'eukaliptus', nazwa: 'Eukaliptus', opis: 'Zielona gałązka do bukietu.' }
+            ];
+            
+            kwiaty.forEach(kwiat => {
+                const kafelek = document.createElement('div');
+                kafelek.className = `kafelek-kwiatu bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-between transition-all duration-300 transform hover:scale-105`;
+                
+                kafelek.innerHTML = `
+                    <div class="flex-grow text-center mb-4">
+                        <img src="https://placehold.co/100x100/F0F0F0/000000?text=${kwiat.nazwa.substring(0, 1).toUpperCase()}" alt="${kwiat.nazwa}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-pink-200">
+                        <h3 class="text-2xl font-semibold mb-1">${kwiat.nazwa}</h3>
+                        <p class="text-gray-500 text-sm italic">${kwiat.opis}</p>
+                        <p class="text-lg font-bold text-pink-600 mt-2">${cennik[kwiat.id].toFixed(2)} zł</p>
+                    </div>
+                    <div class="flex items-center justify-center bg-gray-100 rounded-full px-2 py-1 space-x-2">
+                        <button class="przycisk-ilosc bg-pink-500 hover:bg-pink-600 text-white rounded-full transition-colors duration-200 shadow-md" data-kwiat="${kwiat.id}" data-action="minus">-</button>
+                        <span id="ilosc-${kwiat.id}" class="text-2xl font-bold w-10 text-center">${ilosci[kwiat.id]}</span>
+                        <button class="przycisk-ilosc bg-pink-500 hover:bg-pink-600 text-white rounded-full transition-colors duration-200 shadow-md" data-kwiat="${kwiat.id}" data-action="plus">+</button>
+                    </div>
+                `;
+                
+                listaKwiatowDiv.appendChild(kafelek);
+            });
+            
+            // Dodanie listenerów po stworzeniu wszystkich kafelek
+            document.querySelectorAll('.przycisk-ilosc').forEach(przycisk => {
+                przycisk.addEventListener('click', (e) => {
+                    const kwiat = e.target.dataset.kwiat;
+                    const akcja = e.target.dataset.action;
+                    
+                    if (akcja === 'plus' && ilosci[kwiat] < 10) {
+                        ilosci[kwiat]++;
+                    } else if (akcja === 'minus' && ilosci[kwiat] > 0) {
+                        ilosci[kwiat]--;
+                    }
+                    
+                    // Aktualizacja ilości na stronie
+                    document.getElementById(`ilosc-${kwiat}`).textContent = ilosci[kwiat];
+                    // Aktualizacja całkowitej kwoty
+                    aktualizujKwote();
+                });
+            });
+        }
+        
+        // Inicjalizacja strony
+        document.addEventListener('DOMContentLoaded', () => {
+            stworzKafelki();
+            aktualizujKwote(); // Ustawienie początkowej kwoty na 0.00 zł
+        });
+    </script>
+
+</body>
+</html>
+
+
