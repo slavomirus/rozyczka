@@ -1,193 +1,1348 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kwiaciarnia Różyczka</title>
-    <!-- Tailwind CSS z CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Ustawienie czcionki Inter dla całego dokumentu */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        /* Customowe style, jeśli potrzebne */
-        .banner {
-            background-image: url('https://placehold.co/1200x400/F0B2C9/ffffff?text=Witamy+w+Kwiaciarni+R%C3%B3%C5%BCyczka');
-            background-size: cover;
-            background-position: center;
-        }
-        .kafelek-kwiatu {
-            transition: transform 0.2s;
-        }
-        .kafelek-kwiatu:hover {
-            transform: translateY(-5px);
-        }
-        /* Style dla przycisków plus/minus */
-        .przycisk-ilosc {
-            width: 40px;
-            height: 40px;
-            font-size: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            line-height: 1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kwiaciarnia Różyczka w Gdyni – świeże kwiaty, bukiety ślubne, kompozycje na każdą okazję. Zarezerwuj online!">
+<meta name="keywords" content="kwiaciarnia, Gdynia, kwiaty, bukiety, śluby, Różyczka">
+<title>Kwiaciarnia Różyczka – Gdynia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#FAF7F2;color:#2E2E2C;overflow-x:hidden;cursor:default}
+img{display:block;max-width:100%}
+button{font-family:'DM Sans',sans-serif;cursor:pointer}
+a{text-decoration:none;color:inherit}
+ 
+/* ===== TOKENS ===== */
+:root{
+  --cream:#FAF7F2;
+  --cream-deep:#F2EDE5;
+  --warm-white:#FFFCF8;
+  --rose:#C4896A;
+  --rose-mid:#B87A5C;
+  --rose-light:#EDD5C5;
+  --rose-pale:#F7EDE5;
+  --sage:#7A9E87;
+  --sage-dark:#5C8570;
+  --sage-light:#C8DDD0;
+  --sage-pale:#EAF2EC;
+  --graphite:#2E2E2C;
+  --graphite-mid:#5A5A57;
+  --graphite-soft:#9A9A96;
+  --graphite-line:rgba(46,46,44,0.12);
+  --rose-line:rgba(196,137,106,0.2);
+  --shadow-sm:0 2px 12px rgba(46,46,44,0.06);
+  --shadow-md:0 8px 32px rgba(46,46,44,0.1);
+  --shadow-lg:0 24px 64px rgba(46,46,44,0.14);
+  --r:4px;
+  --transition:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+ 
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.96)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{opacity:0.6}50%{opacity:1}100%{opacity:0.6}}
+ 
+.fade-up{opacity:0;animation:fadeUp 0.7s var(--transition) forwards}
+.fade-up-1{animation-delay:0.1s}
+.fade-up-2{animation-delay:0.2s}
+.fade-up-3{animation-delay:0.3s}
+.fade-up-4{animation-delay:0.4s}
+.fade-up-5{animation-delay:0.5s}
+ 
+/* ===== SCROLL REVEAL ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.7s var(--transition),transform 0.7s var(--transition)}
+.reveal.visible{opacity:1;transform:none}
+ 
+/* ===== TYPOGRAPHY ===== */
+.serif{font-family:'Cormorant Garamond',serif}
+.eyebrow{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--rose);font-weight:500}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:300}
+ 
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;border:none;padding:13px 28px;border-radius:var(--r);font-size:13px;letter-spacing:0.07em;font-weight:400;transition:all var(--transition);white-space:nowrap}
+.btn-rose{background:var(--rose);color:white}
+.btn-rose:hover{background:var(--rose-mid);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--graphite);border:1px solid var(--graphite-line)}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose)}
+.btn-ghost-white{background:transparent;color:rgba(255,252,248,0.85);border:1px solid rgba(255,252,248,0.25)}
+.btn-ghost-white:hover{background:rgba(255,252,248,0.1);border-color:rgba(255,252,248,0.5)}
+.btn-dark{background:var(--graphite);color:var(--warm-white)}
+.btn-dark:hover{background:#1a1a18;transform:translateY(-1px)}
+ 
+/* ===== SECTION ===== */
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:3rem}
+.section-header .eyebrow{margin-bottom:0.75rem;display:block}
+.section-title{font-size:clamp(32px,4vw,46px);line-height:1.1;color:var(--graphite)}
+.section-title em{font-style:italic;color:var(--rose)}
+.section-sub{font-size:15px;color:var(--graphite-mid);line-height:1.75;margin-top:0.75rem;max-width:500px}
+ 
+/* ===== NAVIGATION ===== */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:68px;display:flex;align-items:center;
+  padding:0 2rem;
+  background:rgba(250,247,242,0);
+  backdrop-filter:blur(0px);
+  border-bottom:1px solid rgba(196,137,106,0);
+  transition:all 0.4s var(--transition);
+}
+#navbar.scrolled{
+  background:rgba(250,247,242,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--rose-line);
+  box-shadow:var(--shadow-sm);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1200px;margin:0 auto}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--graphite);letter-spacing:0.03em}
+.nav-logo span{color:var(--rose)}
+.nav-links{display:flex;gap:2.25rem;list-style:none}
+.nav-links a{font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--graphite-mid);transition:color var(--transition);font-weight:400}
+.nav-links a:hover,.nav-links a.active{color:var(--rose)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--graphite);transition:all var(--transition)}
+ 
+/* Mobile nav */
+#mobile-nav{
+  display:none;position:fixed;top:68px;left:0;right:0;z-index:999;
+  background:rgba(250,247,242,0.97);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--rose-line);
+  padding:1.5rem 2rem;
+  flex-direction:column;gap:1.25rem;
+  box-shadow:var(--shadow-md);
+}
+#mobile-nav a{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--graphite-mid);padding:0.5rem 0;border-bottom:1px solid var(--graphite-line)}
+#mobile-nav.open{display:flex}
+ 
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;padding-top:68px;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:2rem;
+  padding-left:2rem;padding-right:2rem;
+  max-width:1200px;margin:0 auto;
+}
+.hero-text{padding:2rem 0}
+.hero-heading{font-size:clamp(48px,6vw,76px);line-height:1.02;margin-bottom:1.5rem;color:var(--graphite)}
+.hero-heading em{font-style:italic;color:var(--rose);display:block}
+.hero-sub{font-size:16px;font-weight:300;color:var(--graphite-mid);line-height:1.75;margin-bottom:2.25rem;max-width:400px}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.hero-trust{display:flex;align-items:center;gap:1.25rem;padding-top:1.5rem;border-top:1px solid var(--graphite-line)}
+.trust-stars{color:var(--rose);font-size:15px;letter-spacing:2px}
+.trust-text strong{font-size:15px;font-weight:500;display:block}
+.trust-text span{font-size:12px;color:var(--graphite-soft)}
+ 
+.hero-visual{
+  position:relative;height:600px;
+  border-radius:8px;overflow:hidden;
+  background:linear-gradient(145deg,var(--rose-pale) 0%,var(--sage-pale) 100%);
+}
+.hero-canvas{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-floral-decoration{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal-bg{position:absolute;border-radius:50%}
+.floating-badge{
+  position:absolute;bottom:1.75rem;left:1.75rem;
+  background:rgba(255,252,248,0.96);
+  border:1px solid var(--rose-line);
+  padding:14px 18px;border-radius:var(--r);
+  box-shadow:var(--shadow-sm);
+}
+.floating-badge .badge-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--graphite-soft);margin-bottom:4px}
+.floating-badge strong{font-size:16px;font-weight:500;color:var(--graphite)}
+.floating-badge span{font-size:12px;color:var(--graphite-mid)}
+.floating-tag{
+  position:absolute;top:1.75rem;right:1.75rem;
+  background:var(--rose);
+  color:white;padding:8px 14px;border-radius:20px;
+  font-size:11px;letter-spacing:0.06em;
+}
+ 
+/* ===== MARQUEE ===== */
+.marquee-section{
+  background:var(--graphite);
+  padding:1.1rem 0;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:marquee 22s linear infinite}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,252,248,0.45);display:flex;align-items:center;gap:1rem}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:var(--rose);flex-shrink:0}
+ 
+/* ===== PILLARS ===== */
+#about{background:var(--warm-white)}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.pillar-card{
+  background:var(--cream);
+  border:1px solid var(--rose-line);
+  padding:2rem;border-radius:var(--r);
+  transition:all var(--transition);
+}
+.pillar-card:hover{background:var(--warm-white);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.pillar-icon{margin-bottom:1.25rem;color:var(--rose)}
+.pillar-card h3{font-size:22px;font-weight:400;margin-bottom:0.6rem}
+.pillar-card p{font-size:13px;color:var(--graphite-mid);line-height:1.7}
+ 
+/* ===== SERVICES ===== */
+#services{background:var(--cream)}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.service-card{
+  position:relative;overflow:hidden;
+  border-radius:var(--r);padding:2rem;
+  min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;
+  transition:transform var(--transition);
+}
+.service-card:hover{transform:scale(1.02)}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(46,46,44,0.7) 0%,rgba(46,46,44,0.1) 60%,transparent 100%)}
+.service-bg{position:absolute;inset:0;z-index:0}
+.service-content{position:relative;z-index:1;color:white}
+.service-content .eyebrow{color:var(--rose-light);margin-bottom:0.5rem}
+.service-content h3{font-size:26px;font-weight:300;margin-bottom:0.5rem}
+.service-content p{font-size:13px;line-height:1.65;opacity:0.8}
+.service-tag{
+  position:absolute;top:1.25rem;right:1.25rem;z-index:1;
+  background:rgba(255,252,248,0.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,252,248,0.25);
+  color:white;font-size:11px;letter-spacing:0.08em;
+  padding:5px 12px;border-radius:20px;
+}
+ 
+/* ===== INSPIRATIONS / GALLERY ===== */
+#inspiracje{background:var(--warm-white)}
+.filter-bar{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.25rem}
+.filt{
+  background:transparent;border:1px solid var(--graphite-line);
+  padding:8px 18px;border-radius:20px;
+  font-size:12px;letter-spacing:0.05em;
+  color:var(--graphite-mid);transition:all var(--transition);
+}
+.filt:hover,.filt.active{background:var(--rose);border-color:var(--rose);color:white}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:240px;
+  gap:1rem;
+}
+.gallery-item{
+  position:relative;overflow:hidden;
+  border-radius:var(--r);cursor:pointer;
+  background:var(--rose-pale);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item:hover{transform:scale(1.02);box-shadow:var(--shadow-md);z-index:2}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-item-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(46,46,44,0.82) 0%,rgba(46,46,44,0.15) 60%,transparent 100%);
+  opacity:0;transition:opacity var(--transition);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.25rem;
+}
+.gallery-overlay h4{color:white;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;margin-bottom:3px}
+.gallery-overlay .price{color:var(--rose-light);font-size:12px;margin-bottom:10px}
+.gallery-overlay .reserve-btn{
+  align-self:flex-start;
+  background:var(--rose);color:white;border:none;
+  padding:7px 16px;border-radius:2px;
+  font-size:11px;letter-spacing:0.07em;text-transform:uppercase;
+  font-family:'DM Sans',sans-serif;cursor:pointer;
+  transition:background var(--transition);
+}
+.gallery-overlay .reserve-btn:hover{background:var(--rose-mid)}
+.gallery-cat-badge{
+  position:absolute;top:10px;left:10px;
+  background:rgba(250,247,242,0.92);
+  border-radius:20px;padding:4px 10px;
+  font-size:10px;letter-spacing:0.06em;color:var(--graphite-mid);
+}
+ 
+/* ===== REVIEWS ===== */
+#opinie{background:var(--graphite);padding:5rem 2rem}
+.reviews-header{text-align:center;margin-bottom:3rem}
+.reviews-header .eyebrow{color:var(--rose-light)}
+.reviews-header .section-title{color:var(--warm-white)}
+.reviews-header .section-title em{color:var(--rose-light)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.review-card{
+  background:rgba(255,252,248,0.05);
+  border:1px solid rgba(255,252,248,0.1);
+  padding:1.75rem;border-radius:var(--r);
+  transition:all var(--transition);
+}
+.review-card:hover{background:rgba(255,252,248,0.08);border-color:rgba(196,137,106,0.3)}
+.review-stars{color:var(--rose);font-size:13px;letter-spacing:2px;margin-bottom:0.75rem}
+.review-text{font-size:14px;color:rgba(255,252,248,0.75);line-height:1.75;font-style:italic;margin-bottom:1rem}
+.review-meta{display:flex;align-items:center;gap:0.75rem}
+.review-avatar{width:32px;height:32px;border-radius:50%;background:var(--rose);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:white;flex-shrink:0}
+.review-author{font-size:12px;color:rgba(255,252,248,0.45);letter-spacing:0.06em}
+.review-date{font-size:11px;color:rgba(255,252,248,0.25)}
+.google-badge{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:2.5rem;color:rgba(255,252,248,0.3);font-size:12px;letter-spacing:0.08em}
+ 
+/* ===== CONTACT ===== */
+#kontakt{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:0}
+.contact-item{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding:1.5rem 0;border-bottom:1px solid var(--graphite-line);
+}
+.contact-item:first-child{padding-top:0}
+.contact-item:last-child{border-bottom:none}
+.contact-item-icon{color:var(--rose);flex-shrink:0;margin-top:2px}
+.contact-item-text strong{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.contact-item-text span{font-size:14px;color:var(--graphite-mid);line-height:1.6}
+.contact-item-text a{color:var(--rose);font-weight:500}
+.map-box{
+  background:var(--sage-pale);
+  border:1px solid rgba(122,158,135,0.25);
+  border-radius:var(--r);height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;
+  overflow:hidden;position:relative;
+}
+.map-inner-iframe{width:100%;height:100%;border:none;border-radius:var(--r);display:block}
+.social-row{display:flex;gap:0.75rem;margin-top:1.5rem}
+.social-btn{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--graphite-line);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--graphite-mid);transition:all var(--transition);
+  background:transparent;cursor:pointer;
+}
+.social-btn:hover{border-color:var(--rose);color:var(--rose)}
+ 
+/* ===== RESERVATION MODAL ===== */
+#modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(46,46,44,0.6);
+  backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:1rem;
+}
+#modal-overlay.open{display:flex;animation:fadeIn 0.25s ease}
+.modal{
+  background:var(--warm-white);
+  border-radius:8px;
+  max-width:560px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  animation:scaleIn 0.3s var(--transition);
+}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.75rem 2rem 1rem;
+  border-bottom:1px solid var(--graphite-line);
+  position:sticky;top:0;background:var(--warm-white);z-index:1;
+}
+.modal-header h3{font-size:24px;font-weight:300}
+.modal-close{background:none;border:none;font-size:20px;color:var(--graphite-soft);cursor:pointer;padding:4px;transition:color var(--transition);line-height:1}
+.modal-close:hover{color:var(--rose)}
+.modal-product{display:flex;gap:1rem;padding:1.5rem 2rem;border-bottom:1px solid var(--graphite-line);background:var(--cream)}
+.modal-product-thumb{width:80px;height:80px;border-radius:var(--r);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.modal-product-info h4{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;margin-bottom:4px}
+.modal-product-info .cat{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--graphite-soft)}
+.modal-product-info .price-tag{font-size:15px;font-weight:500;color:var(--rose);margin-top:6px}
+.modal-body{padding:1.75rem 2rem}
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--graphite-mid);margin-bottom:6px;font-weight:500}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;border:1px solid var(--graphite-line);
+  background:var(--cream);border-radius:var(--r);
+  padding:11px 14px;font-family:'DM Sans',sans-serif;
+  font-size:14px;color:var(--graphite);
+  transition:border-color var(--transition),box-shadow var(--transition);
+  outline:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--rose);
+  box-shadow:0 0 0 3px rgba(196,137,106,0.12);
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-note{font-size:12px;color:var(--graphite-soft);line-height:1.6;margin-bottom:1.5rem}
+.zadatek-box{
+  background:var(--rose-pale);border:1px solid var(--rose-line);
+  border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.5rem;
+}
+.zadatek-box strong{display:block;font-size:13px;color:var(--graphite);margin-bottom:2px}
+.zadatek-box span{font-size:12px;color:var(--graphite-mid)}
+.modal-footer{padding:0 2rem 2rem;display:flex;gap:1rem}
+.modal-footer .btn{flex:1;justify-content:center}
+ 
+/* ===== PAYMENT STEP ===== */
+#payment-step{display:none}
+#form-step{display:block}
+.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin:1.25rem 0}
+.pay-opt{
+  border:1.5px solid var(--graphite-line);border-radius:var(--r);
+  padding:1rem;text-align:center;cursor:pointer;
+  transition:all var(--transition);background:var(--cream);
+}
+.pay-opt:hover,.pay-opt.selected{border-color:var(--rose);background:var(--rose-pale)}
+.pay-opt .pay-name{font-size:13px;font-weight:500;margin-top:6px}
+.pay-opt .pay-sub{font-size:10px;color:var(--graphite-soft)}
+.summary-row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid var(--graphite-line)}
+.summary-row:last-child{border:none;font-weight:500;font-size:15px;padding-top:10px}
+.success-screen{text-align:center;padding:2rem 1rem}
+.success-icon{font-size:48px;margin-bottom:1rem}
+.success-screen h3{font-size:28px;font-weight:300;margin-bottom:0.5rem}
+.success-screen p{font-size:14px;color:var(--graphite-mid);line-height:1.7}
+ 
+/* ===== FOOTER ===== */
+footer{
+  background:var(--graphite);padding:3rem 2rem 2rem;
+}
+.footer-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  margin-bottom:2.5rem;
+}
+.footer-brand .nav-logo{font-size:20px;color:var(--warm-white);display:inline-block;margin-bottom:0.75rem}
+.footer-brand p{font-size:13px;color:rgba(255,252,248,0.4);line-height:1.7;max-width:260px}
+.footer-col h4{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,252,248,0.35);margin-bottom:1rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.footer-col li a{font-size:13px;color:rgba(255,252,248,0.55);transition:color var(--transition)}
+.footer-col li a:hover{color:var(--rose-light)}
+.footer-bottom{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.07);
+  font-size:12px;color:rgba(255,252,248,0.25);
+}
+.footer-social{display:flex;gap:0.75rem}
+.footer-social-btn{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,252,248,0.4);transition:all var(--transition);cursor:pointer;
+  background:transparent;
+}
+.footer-social-btn:hover{border-color:var(--rose);color:var(--rose-light)}
+ 
+/* ===== BACK TO TOP ===== */
+#back-top{
+  position:fixed;bottom:2rem;right:2rem;z-index:500;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--graphite);color:white;
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(10px);
+  transition:all var(--transition);pointer-events:none;
+  box-shadow:var(--shadow-md);
+}
+#back-top.visible{opacity:1;transform:none;pointer-events:all}
+#back-top:hover{background:var(--rose)}
+ 
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:100px;gap:2rem}
+  .hero-text{padding:1rem 0 0}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-ctas{justify-content:center}
+  .hero-trust{justify-content:center}
+  .hero-visual{height:380px}
+  .pillars-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-item.tall{grid-row:span 1}
+  .reviews-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2rem}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .nav-links,.nav-right .btn{display:none}
+  .hamburger{display:flex}
+  .form-row{grid-template-columns:1fr}
+  .payment-options{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  section{padding:3.5rem 1.25rem}
+  .gallery-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:1rem;text-align:center}
+}
+ 
+/* ===== LOADING ===== */
+#page-loader{position:fixed;inset:0;z-index:9999;background:var(--cream);display:flex;align-items:center;justify-content:center;transition:opacity 0.5s ease}
+#page-loader.hidden{opacity:0;pointer-events:none}
+.loader-inner{text-align:center}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--graphite);letter-spacing:0.04em;animation:shimmer 1.5s ease infinite}
+.loader-logo span{color:var(--rose)}
+.loader-bar{width:120px;height:1.5px;background:var(--graphite-line);margin:1rem auto 0;overflow:hidden;border-radius:2px}
+.loader-progress{height:100%;width:0%;background:var(--rose);animation:progress 1.2s ease forwards}
+@keyframes progress{to{width:100%}}
+</style>
 </head>
-<body class="bg-gray-100 text-gray-800">
-
-    <!-- Nagłówek -->
-    <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-4 md:py-6 flex justify-between items-center">
-            <h1 class="text-3xl font-bold text-pink-600">Kwiaciarnia Różyczka</h1>
-            <div class="text-xl font-semibold text-gray-700">
-                Kwota bukietu: <span id="kwota-bukietu" class="text-pink-600">0.00 zł</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Baner z przywitaniem -->
-    <div class="banner bg-pink-300 text-white py-20 md:py-32 flex items-center justify-center text-center">
-        <div class="bg-black bg-opacity-40 p-6 md:p-10 rounded-xl shadow-lg">
-            <h2 class="text-4xl md:text-6xl font-bold mb-4">Twój świat kwiatów</h2>
-            <p class="text-lg md:text-xl font-light">
-                Stwórz bukiet swoich marzeń z najpiękniejszych kwiatów.
-            </p>
-        </div>
+<body>
+ 
+<!-- PAGE LOADER -->
+<div id="page-loader">
+  <div class="loader-inner">
+    <div class="loader-logo">Kwiaciarnia <span>Różyczka</span></div>
+    <div class="loader-bar"><div class="loader-progress"></div></div>
+  </div>
+</div>
+ 
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Kwiaciarnia <span>Różyczka</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Główna</a></li>
+      <li><a href="#about">O nas</a></li>
+      <li><a href="#services">Usługi</a></li>
+      <li><a href="#inspiracje">Inspiracje</a></li>
+      <li><a href="#opinie">Opinie</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn btn-rose" onclick="openModal()">Zarezerwuj bukiet</button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <!-- Sekcja Stwórz bukiet -->
-    <main class="container mx-auto px-4 py-12 md:py-20">
-        <h2 class="text-4xl md:text-5xl font-bold text-center text-pink-600 mb-10">Stwórz bukiet</h2>
-        
-        <div id="lista-kwiatow" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Kafelki kwiatów będą generowane przez JavaScript -->
+  </div>
+</nav>
+ 
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <a href="#hero">Główna</a>
+  <a href="#about">O nas</a>
+  <a href="#services">Usługi</a>
+  <a href="#inspiracje">Inspiracje</a>
+  <a href="#opinie">Opinie</a>
+  <a href="#kontakt">Kontakt</a>
+  <button class="btn btn-rose" style="margin-top:0.5rem;justify-content:center" onclick="openModal()">Zarezerwuj bukiet</button>
+</div>
+ 
+<!-- HERO -->
+<div style="max-width:1200px;margin:0 auto">
+<section id="hero">
+  <div class="hero-text">
+    <p class="eyebrow fade-up fade-up-1">Kwiaciarnia • Gdynia • od 2010</p>
+    <h1 class="hero-heading fade-up fade-up-2">
+      Magia<br>w każdym<br><em>bukiecie</em>
+    </h1>
+    <p class="hero-sub fade-up fade-up-3">Pani Magda i nasz zespół tworzą kompozycje z pasją i sercem. Świeże kwiaty, indywidualne podejście, niezapomniane chwile.</p>
+    <div class="hero-ctas fade-up fade-up-4">
+      <button class="btn btn-rose" onclick="document.getElementById('inspiracje').scrollIntoView({behavior:'smooth'})">Zobacz inspiracje</button>
+      <a href="tel:+48581234567" class="btn btn-outline">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h2l1.5 4-1.5 1.5c1 2 2.5 3.5 4.5 4.5L12 12.5l4 1.5v2a1 1 0 01-1 1C8 17 3 12 3 5a1 1 0 011-1z"/></svg>
+        Zadzwoń
+      </a>
+    </div>
+    <div class="hero-trust fade-up fade-up-5">
+      <div class="trust-stars">★★★★★</div>
+      <div class="trust-text">
+        <strong>4.9 / 5.0 w Google</strong>
+        <span>Ponad 120 opinii zadowolonych klientów</span>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="hero-visual fade-up fade-up-2">
+    <div class="hero-canvas">
+      <div class="hero-floral-decoration">
+        <div class="petal-bg" style="width:300px;height:300px;top:-60px;right:-60px;background:radial-gradient(ellipse,rgba(196,137,106,0.18) 0%,transparent 70%)"></div>
+        <div class="petal-bg" style="width:200px;height:200px;bottom:-40px;left:-40px;background:radial-gradient(ellipse,rgba(122,158,135,0.2) 0%,transparent 70%)"></div>
+        <div class="petal-bg" style="width:150px;height:150px;top:30%;left:10%;background:radial-gradient(ellipse,rgba(237,213,197,0.4) 0%,transparent 70%)"></div>
+      </div>
+      <!-- SVG Flower Illustration -->
+      <svg width="280" height="340" viewBox="0 0 280 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1">
+        <!-- Stem -->
+        <ellipse cx="140" cy="255" rx="5" ry="85" fill="#7A9E87" opacity="0.7"/>
+        <!-- Leaves -->
+        <ellipse cx="110" cy="245" rx="28" ry="12" fill="#7A9E87" opacity="0.55" transform="rotate(-35 110 245)"/>
+        <ellipse cx="170" cy="230" rx="28" ry="12" fill="#7A9E87" opacity="0.5" transform="rotate(30 170 230)"/>
+        <!-- Outer petals -->
+        <ellipse cx="95" cy="155" rx="30" ry="44" fill="#C4896A" opacity="0.7" transform="rotate(-22 95 155)"/>
+        <ellipse cx="185" cy="155" rx="30" ry="44" fill="#C4896A" opacity="0.7" transform="rotate(22 185 155)"/>
+        <ellipse cx="118" cy="112" rx="30" ry="44" fill="#D4A088" opacity="0.75" transform="rotate(-55 118 112)"/>
+        <ellipse cx="162" cy="112" rx="30" ry="44" fill="#D4A088" opacity="0.75" transform="rotate(55 162 112)"/>
+        <ellipse cx="140" cy="102" rx="30" ry="44" fill="#C4896A" opacity="0.65"/>
+        <!-- Middle petals -->
+        <ellipse cx="108" cy="138" rx="22" ry="34" fill="#DDB09A" opacity="0.8" transform="rotate(-30 108 138)"/>
+        <ellipse cx="172" cy="138" rx="22" ry="34" fill="#DDB09A" opacity="0.8" transform="rotate(30 172 138)"/>
+        <ellipse cx="140" cy="122" rx="22" ry="34" fill="#EDD5C5" opacity="0.85"/>
+        <!-- Inner petals -->
+        <ellipse cx="123" cy="132" rx="16" ry="24" fill="#EDD5C5" opacity="0.9" transform="rotate(-15 123 132)"/>
+        <ellipse cx="157" cy="132" rx="16" ry="24" fill="#EDD5C5" opacity="0.9" transform="rotate(15 157 132)"/>
+        <!-- Center -->
+        <circle cx="140" cy="128" r="22" fill="#C4896A" opacity="0.9"/>
+        <circle cx="140" cy="128" r="14" fill="#EDD5C5"/>
+        <circle cx="140" cy="128" r="7" fill="#C4896A" opacity="0.8"/>
+        <!-- Small decorative petals -->
+        <ellipse cx="72" cy="128" rx="16" ry="10" fill="#7A9E87" opacity="0.45" transform="rotate(-45 72 128)"/>
+        <ellipse cx="208" cy="128" rx="16" ry="10" fill="#7A9E87" opacity="0.45" transform="rotate(45 208 128)"/>
+        <!-- Small buds -->
+        <ellipse cx="95" cy="260" rx="8" ry="14" fill="#C4896A" opacity="0.5" transform="rotate(-10 95 260)"/>
+        <ellipse cx="185" cy="248" rx="8" ry="14" fill="#D4A088" opacity="0.5" transform="rotate(15 185 248)"/>
+      </svg>
+    </div>
+ 
+    <div class="floating-badge">
+      <div class="badge-label">Opinie Google</div>
+      <strong>4.9 ★</strong>
+      <span style="display:block">Gdynia · 120+ opinii</span>
+    </div>
+    <div class="floating-tag">Bukiety na każdą okazję</div>
+  </div>
+</section>
+</div>
+ 
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item"><span class="marquee-dot"></span>Śluby & uroczystości</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Świeże kwiaty codziennie</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Kompozycje okolicznościowe</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zestawy prezentowe</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Kwiaty sztuczne i mydlane</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Rezerwacja online</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Indywidualne podejście</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Gdynia · od 2010</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Śluby & uroczystości</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Świeże kwiaty codziennie</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Kompozycje okolicznościowe</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Zestawy prezentowe</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Kwiaty sztuczne i mydlane</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Rezerwacja online</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Indywidualne podejście</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Gdynia · od 2010</span>
+  </div>
+</div>
+ 
+<!-- ABOUT / PILLARS -->
+<section id="about">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem" class="reveal">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:0.75rem">O nas</span>
+        <h2 class="section-title">Pasja, która<br><em>rozkwita</em> od lat</h2>
+        <p class="section-sub">Kwiaciarnia Różyczka to miejsce, gdzie każdy bukiet opowiada historię. Pani Magda i nasz zespół łączą miłość do kwiatów z fachową wiedzą, tworząc kompozycje wyjątkowe dla wyjątkowych chwil.</p>
+        <p style="font-size:14px;color:var(--graphite-mid);line-height:1.75;margin-top:1rem;max-width:440px">Działamy w Gdyni od ponad 15 lat. W tym czasie obsłużyliśmy setki wesel, pogrzebów i uroczystości, zdobywając zaufanie klientów z całego Trójmiasta.</p>
+      </div>
+      <div style="background:var(--rose-pale);border-radius:8px;height:280px;display:flex;align-items:center;justify-content:center;border:1px solid var(--rose-line)">
+        <svg width="180" height="200" viewBox="0 0 180 200" fill="none">
+          <ellipse cx="90" cy="155" rx="4" ry="48" fill="#7A9E87" opacity="0.6"/>
+          <ellipse cx="68" cy="128" rx="22" ry="32" fill="#C4896A" opacity="0.75" transform="rotate(-20 68 128)"/>
+          <ellipse cx="112" cy="128" rx="22" ry="32" fill="#D4A088" opacity="0.75" transform="rotate(20 112 128)"/>
+          <ellipse cx="90" cy="108" rx="24" ry="34" fill="#EDD5C5" opacity="0.9"/>
+          <circle cx="90" cy="108" r="16" fill="#C4896A" opacity="0.8"/>
+          <circle cx="90" cy="108" r="9" fill="#FAF7F2"/>
+          <ellipse cx="55" cy="165" rx="18" ry="8" fill="#7A9E87" opacity="0.45" transform="rotate(-20 55 165)"/>
+          <ellipse cx="125" cy="158" rx="18" ry="8" fill="#7A9E87" opacity="0.45" transform="rotate(20 125 158)"/>
+          <text x="90" y="185" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" fill="#7A9E87" opacity="0.7">15 lat pasji</text>
+        </svg>
+      </div>
+    </div>
+ 
+    <div class="pillars-grid reveal">
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C10 4 6 9 6 14c0 7 10 14 10 14s10-7 10-14c0-5-4-10-10-10z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="16" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
         </div>
-    </main>
-
-    <!-- Sekcja z mapą -->
-    <section class="bg-white py-12 md:py-20">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl md:text-5xl font-bold text-center text-pink-600 mb-10">Odwiedź nas</h2>
-            <div class="bg-gray-200 rounded-xl overflow-hidden shadow-lg border border-gray-300">
-                <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2540.354148093116!2d18.59960711585863!3d54.37215899276497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fd73a2157778b3%3A0xcf958f2372d62d2a!2sKwiaciarnia%20R%C3%B3%C5%BCyczka!5e0!3m2!1spl!2spl!4v1678224567890!5m2!1spl!2spl" 
-                    width="100%" 
-                    height="450" 
-                    style="border:0;" 
-                    allowfullscreen="" 
-                    loading="lazy" 
-                    referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
+        <h3>Zawsze świeże kwiaty</h3>
+        <p>Codzienne dostawy od sprawdzonych dostawców. Nasze kwiaty stoją długo — klienci chwalą trwałość nawet po 2 tygodniach.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M8 24l8-16 8 16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M11 18h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Konkurencyjne ceny</h3>
+        <p>Najwyższa jakość w rozsądnej cenie. Bezpośrednie relacje z dostawcami pozwalają nam oferować więcej za mniej.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="12" r="6" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3>Indywidualne podejście</h3>
+        <p>Pani Magda słucha i doradza. Każdy bukiet jest inny, bo każda okazja i każdy klient jest wyjątkowy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Nasza oferta</span>
+      <h2 class="section-title">Usługi dla każdej <em>okazji</em></h2>
+      <p class="section-sub">Od intymnych uroczystości po wielkie ceremonie — tworzymy kompozycje, które zostają w pamięci.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card" style="min-height:300px">
+        <div class="service-bg" style="background:linear-gradient(145deg,#EDD5C5,#C4896A)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.15" viewBox="0 0 400 300" fill="none">
+            <circle cx="300" cy="80" r="120" fill="#FAF7F2"/>
+            <circle cx="100" cy="220" r="80" fill="#FAF7F2"/>
+          </svg>
+        </div>
+        <span class="service-tag">Najpopularniejsze</span>
+        <div class="service-content">
+          <span class="eyebrow">Bukiety żywe</span>
+          <h3>Kwiaty na każdą okazję</h3>
+          <p>Urodziny, imieniny, rocznice, podziękowania — tworzymy bukiety, które mówią wszystko.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-bg" style="background:linear-gradient(145deg,#C8DDD0,#7A9E87)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.1" viewBox="0 0 400 300" fill="none">
+            <circle cx="200" cy="150" r="150" fill="#FAF7F2"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <span class="eyebrow">Ceremonie ślubne</span>
+          <h3>Dekoracje ślubne</h3>
+          <p>Bukiet ślubny, dekoracje sali, girlandy kwiatowe — Twój wyjątkowy dzień w kwiatach.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-bg" style="background:linear-gradient(145deg,#2E2E2C,#5A5A57)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.1" viewBox="0 0 400 300" fill="none">
+            <circle cx="100" cy="100" r="100" fill="#FAF7F2"/>
+          </svg>
+        </div>
+        <div class="service-content">
+          <span class="eyebrow">Uroczystości żałobne</span>
+          <h3>Kompozycje pogrzebowe</h3>
+          <p>Wiązanki, wieńce i dekoracje, które wyrażają szacunek i pamięć z godnością.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-bg" style="background:linear-gradient(145deg,#EAF2EC,#C8DDD0)">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.2" viewBox="0 0 400 300" fill="none">
+            <circle cx="350" cy="50" r="100" fill="#7A9E87"/>
+            <circle cx="50" cy="250" r="80" fill="#7A9E87"/>
+          </svg>
+        </div>
+        <div class="service-content" style="color:var(--graphite)">
+          <span class="eyebrow" style="color:var(--sage-dark)">Zestawy</span>
+          <h3 style="color:var(--graphite)">Prezenty & zestawy</h3>
+          <p style="color:var(--graphite-mid)">Kwiaty mydlane, czekoladki, herbaty, świece — idealne zestawy na prezent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- INSPIRATIONS / GALLERY -->
+<section id="inspiracje">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem" class="reveal">
+      <div class="section-header" style="margin-bottom:0">
+        <span class="eyebrow">Galeria</span>
+        <h2 class="section-title">Nasze <em>inspiracje</em></h2>
+        <p class="section-sub" style="max-width:360px">Kliknij w bukiet, który Cię zainspiruje i zarezerwuj go do odbioru.</p>
+      </div>
+      <button class="btn btn-outline" onclick="openModal()">Zamów indywidualnie</button>
+    </div>
+ 
+    <div class="filter-bar reveal">
+      <button class="filt active" onclick="filterGallery('all',this)">Wszystkie</button>
+      <button class="filt" onclick="filterGallery('zywe',this)">🌸 Kwiaty żywe</button>
+      <button class="filt" onclick="filterGallery('sztuczne',this)">💐 Kwiaty sztuczne</button>
+      <button class="filt" onclick="filterGallery('slubne',this)">💍 Ślubne</button>
+      <button class="filt" onclick="filterGallery('prezenty',this)">🎁 Zestawy prezentowe</button>
+    </div>
+ 
+    <div class="gallery-grid" id="gallery">
+      <!-- Items injected by JS -->
+    </div>
+ 
+    <div style="text-align:center;margin-top:2.5rem" class="reveal">
+      <button class="btn btn-outline" onclick="openModal()">Nie widzisz tego, czego szukasz? Zamów indywidualnie →</button>
+    </div>
+  </div>
+</section>
+ 
+<!-- REVIEWS -->
+<section id="opinie">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <span class="eyebrow">Opinie klientów</span>
+      <h2 class="section-title">Co mówią o nas <em>klienci</em></h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bukiet stał dwa tygodnie — absolutnie zachwycona jakością i obsługą. Pani Magda doradziła coś pięknego w naprawdę przystępnej cenie. Wrócę na pewno!"</p>
+        <div class="review-meta">
+          <div class="review-avatar">KW</div>
+          <div>
+            <div class="review-author">Kasia W.</div>
+            <div class="review-date">Google • 2 tygodnie temu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Polecam całym sercem. Kwiaty zawsze świeże, kompozycje naprawdę oryginalne. Regularnie tu wracam od lat i nigdy nie byłam rozczarowana obsługą."</p>
+        <div class="review-meta">
+          <div class="review-avatar">AK</div>
+          <div>
+            <div class="review-author">Anna K.</div>
+            <div class="review-date">Google • miesiąc temu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Cudowne miejsce z wyjątkową atmosferą. Pani Magda ma niesamowity talent i pasję. Ślubne dekoracje wyszły przepięknie — goście byli zachwyceni!"</p>
+        <div class="review-meta">
+          <div class="review-avatar">MS</div>
+          <div>
+            <div class="review-author">Marta S.</div>
+            <div class="review-date">Google • 3 miesiące temu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Zamawiałam kwiaty na uroczystość pogrzebową i jestem wzruszona profesjonalizmem i delikatnością. Wiązanka była przepiękna. Bardzo dziękuję."</p>
+        <div class="review-meta">
+          <div class="review-avatar">JN</div>
+          <div>
+            <div class="review-author">Joanna N.</div>
+            <div class="review-date">Google • miesiąc temu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Super ceny i rewelacyjna jakość. Kwiaty mydlane dla mamy na Dzień Matki — wyglądały jak żywe! Opakowanie też świetne. Polecam gorąco."</p>
+        <div class="review-meta">
+          <div class="review-avatar">TP</div>
+          <div>
+            <div class="review-author">Tomasz P.</div>
+            <div class="review-date">Google • 2 miesiące temu</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Regularny klient od 3 lat. Zawsze na czas, zawsze piękne. Pani Magda pamięta nasze gusta — to rzadkość i prawdziwy znak jakości obsługi."</p>
+        <div class="review-meta">
+          <div class="review-avatar">MK</div>
+          <div>
+            <div class="review-author">Michał K.</div>
+            <div class="review-date">Google • tydzień temu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="google-badge reveal" style="color:rgba(255,252,248,0.35)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" opacity="0.6"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" opacity="0.6"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05" opacity="0.6"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" opacity="0.6"/></svg>
+      Zweryfikowane opinie Google Maps
+    </div>
+  </div>
+</section>
+ 
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:0.75rem">Kontakt</span>
+        <h2 class="section-title" style="margin-bottom:1.5rem">Znajdź nas<br><em>w Gdyni</em></h2>
+ 
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2C6.69 2 4 4.69 4 8c0 5.25 6 10 6 10s6-4.75 6-10c0-3.31-2.69-6-6-6z"/><circle cx="10" cy="8" r="2"/></svg>
             </div>
+            <div class="contact-item-text">
+              <strong>Adres</strong>
+              <span>ul. Kwiatowa 12, 81-000 Gdynia<br>Wejście od strony parku miejskiego</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l2.5 2.5" stroke-linecap="round"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Godziny otwarcia</strong>
+              <span>Poniedziałek – Piątek: 8:00 – 18:00<br>Sobota: 8:00 – 14:00 &nbsp;|&nbsp; Niedziela: zamknięte</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h2l1.5 4-1.5 1.5c1 2 2.5 3.5 4.5 4.5L12 12.5l4 1.5v2a1 1 0 01-1 1C8 17 3 12 3 5a1 1 0 011-1z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Telefon</strong>
+              <a href="tel:+48581234567" class="contact-item-text" style="display:block"><span style="color:var(--rose);font-size:16px;font-weight:500">+48 58 123 45 67</span></a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M3 7l7 5 7-5"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>E-mail</strong>
+              <a href="mailto:kontakt@kwiaciarnia-rozyczka.pl"><span style="color:var(--rose)">kontakt@kwiaciarnia-rozyczka.pl</span></a>
+            </div>
+          </div>
         </div>
-    </section>
-
-    <!-- Stopka -->
-    <footer class="bg-gray-900 text-gray-300 py-8">
-        <div class="container mx-auto px-4 text-center">
-            <p>© 2024 Kwiaciarnia Różyczka. Wszelkie prawa zastrzeżone.</p>
-            <p>Adres: ul. Kwiatowa 12, Gdańsk | Telefon: +48 123 456 789</p>
+ 
+        <div class="social-row">
+          <button class="social-btn" title="Instagram" onclick="window.open('https://instagram.com','_blank')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </button>
+          <button class="social-btn" title="Facebook" onclick="window.open('https://facebook.com','_blank')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </button>
         </div>
-    </footer>
-
-    <!-- Skrypt do obsługi logiki strony -->
-    <script>
-        // Cennik kwiatów w złotówkach
-        const cennik = {
-            roza: 6.50,
-            gipsowka: 4.00,
-            margaretka: 3.00,
-            tulipan: 5.50,
-            lilia: 8.00,
-            eukaliptus: 7.00
-        };
-
-        // Obiekt przechowujący aktualną ilość każdego kwiatu
-        const ilosci = {
-            roza: 0,
-            gipsowka: 0,
-            margaretka: 0,
-            tulipan: 0,
-            lilia: 0,
-            eukaliptus: 0
-        };
-        
-        // Funkcja do aktualizacji kwoty całkowitej
-        function aktualizujKwote() {
-            let suma = 0;
-            // Iteracja przez wszystkie kwiaty i obliczenie sumy
-            for (const kwiat in ilosci) {
-                suma += ilosci[kwiat] * cennik[kwiat];
-            }
-            // Wyświetlenie nowej kwoty z dwoma miejscami po przecinku
-            document.getElementById('kwota-bukietu').textContent = `${suma.toFixed(2)} zł`;
-        }
-        
-        // Funkcja do tworzenia kafelek kwiatów
-        function stworzKafelki() {
-            const listaKwiatowDiv = document.getElementById('lista-kwiatow');
-            
-            // Definicje kwiatów i ich opisów
-            const kwiaty = [
-                { id: 'roza', nazwa: 'Róża', opis: 'Klasyczna i elegancka róża.' },
-                { id: 'gipsowka', nazwa: 'Gipsówka', opis: 'Delikatne, białe kwiatuszki.' },
-                { id: 'margaretka', nazwa: 'Margaretka', opis: 'Prosty, uroczy polny kwiat.' },
-                { id: 'tulipan', nazwa: 'Tulipan', opis: 'Symbol wiosny w wielu kolorach.' },
-                { id: 'lilia', nazwa: 'Lilia', opis: 'Egzotyczny i pachnący kwiat.' },
-                { id: 'eukaliptus', nazwa: 'Eukaliptus', opis: 'Zielona gałązka do bukietu.' }
-            ];
-            
-            kwiaty.forEach(kwiat => {
-                const kafelek = document.createElement('div');
-                kafelek.className = `kafelek-kwiatu bg-white rounded-xl shadow-lg p-6 flex flex-col items-center justify-between transition-all duration-300 transform hover:scale-105`;
-                
-                kafelek.innerHTML = `
-                    <div class="flex-grow text-center mb-4">
-                        <img src="https://placehold.co/100x100/F0F0F0/000000?text=${kwiat.nazwa.substring(0, 1).toUpperCase()}" alt="${kwiat.nazwa}" class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-pink-200">
-                        <h3 class="text-2xl font-semibold mb-1">${kwiat.nazwa}</h3>
-                        <p class="text-gray-500 text-sm italic">${kwiat.opis}</p>
-                        <p class="text-lg font-bold text-pink-600 mt-2">${cennik[kwiat.id].toFixed(2)} zł</p>
-                    </div>
-                    <div class="flex items-center justify-center bg-gray-100 rounded-full px-2 py-1 space-x-2">
-                        <button class="przycisk-ilosc bg-pink-500 hover:bg-pink-600 text-white rounded-full transition-colors duration-200 shadow-md" data-kwiat="${kwiat.id}" data-action="minus">-</button>
-                        <span id="ilosc-${kwiat.id}" class="text-2xl font-bold w-10 text-center">${ilosci[kwiat.id]}</span>
-                        <button class="przycisk-ilosc bg-pink-500 hover:bg-pink-600 text-white rounded-full transition-colors duration-200 shadow-md" data-kwiat="${kwiat.id}" data-action="plus">+</button>
-                    </div>
-                `;
-                
-                listaKwiatowDiv.appendChild(kafelek);
-            });
-            
-            // Dodanie listenerów po stworzeniu wszystkich kafelek
-            document.querySelectorAll('.przycisk-ilosc').forEach(przycisk => {
-                przycisk.addEventListener('click', (e) => {
-                    const kwiat = e.target.dataset.kwiat;
-                    const akcja = e.target.dataset.action;
-                    
-                    if (akcja === 'plus' && ilosci[kwiat] < 10) {
-                        ilosci[kwiat]++;
-                    } else if (akcja === 'minus' && ilosci[kwiat] > 0) {
-                        ilosci[kwiat]--;
-                    }
-                    
-                    // Aktualizacja ilości na stronie
-                    document.getElementById(`ilosc-${kwiat}`).textContent = ilosci[kwiat];
-                    // Aktualizacja całkowitej kwoty
-                    aktualizujKwote();
-                });
-            });
-        }
-        
-        // Inicjalizacja strony
-        document.addEventListener('DOMContentLoaded', () => {
-            stworzKafelki();
-            aktualizujKwote(); // Ustawienie początkowej kwoty na 0.00 zł
-        });
-    </script>
-
+ 
+        <div style="margin-top:2rem">
+          <button class="btn btn-rose" onclick="openModal()">Zarezerwuj bukiet online</button>
+        </div>
+      </div>
+ 
+      <div>
+        <div class="map-box" style="margin-bottom:1rem">
+          <iframe
+            class="map-inner-iframe"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2322.8!2d18.5386!3d54.5189!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46fd74e576e42a0b%3A0x7c17a63e88e8977c!2sGdynia!5e0!3m2!1spl!2spl!4v1716000000000!5m2!1spl!2spl"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa - Kwiaciarnia Różyczka, Gdynia">
+          </iframe>
+        </div>
+        <p style="font-size:12px;color:var(--graphite-soft);text-align:center">📍 ul. Kwiatowa 12, Gdynia</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo footer-brand">Kwiaciarnia <span>Różyczka</span></span>
+      <p>Tworzymy kompozycje kwiatowe z pasją i sercem od ponad 15 lat. Gdynia, Trójmiasto i okolice.</p>
+      <div class="footer-social" style="margin-top:1rem">
+        <button class="footer-social-btn" onclick="window.open('https://instagram.com','_blank')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/></svg>
+        </button>
+        <button class="footer-social-btn" onclick="window.open('https://facebook.com','_blank')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Nawigacja</h4>
+      <ul>
+        <li><a href="#hero">Strona główna</a></li>
+        <li><a href="#about">O nas</a></li>
+        <li><a href="#services">Usługi</a></li>
+        <li><a href="#inspiracje">Inspiracje</a></li>
+        <li><a href="#opinie">Opinie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Usługi</h4>
+      <ul>
+        <li><a href="#services">Bukiety okolicznościowe</a></li>
+        <li><a href="#services">Kompozycje ślubne</a></li>
+        <li><a href="#services">Kwiaty pogrzebowe</a></li>
+        <li><a href="#services">Zestawy prezentowe</a></li>
+        <li><a href="#services">Kwiaty sztuczne</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:+48581234567">+48 58 123 45 67</a></li>
+        <li><a href="mailto:kontakt@kwiaciarnia-rozyczka.pl">E-mail</a></li>
+        <li><a href="#kontakt">Gdynia, ul. Kwiatowa 12</a></li>
+        <li><a href="#kontakt">Pon–Pt 8:00–18:00</a></li>
+        <li><a href="#kontakt">Sob 8:00–14:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kwiaciarnia Różyczka, Gdynia. Wszelkie prawa zastrzeżone.</span>
+    <span>Wykonanie: Studio Webowe</span>
+  </div>
+</footer>
+ 
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Wróć na górę">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="2"><path d="M3 10l5-5 5 5"/></svg>
+</button>
+ 
+<!-- RESERVATION MODAL -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Formularz rezerwacji">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 class="serif">Zarezerwuj bukiet</h3>
+      <button class="modal-close" onclick="closeModal()" aria-label="Zamknij">✕</button>
+    </div>
+ 
+    <div class="modal-product" id="modal-product-info">
+      <div class="modal-product-thumb" id="modal-thumb" style="background:var(--rose-pale)">
+        <svg width="50" height="60" viewBox="0 0 50 60" fill="none">
+          <ellipse cx="25" cy="44" rx="3" ry="18" fill="#7A9E87" opacity="0.6"/>
+          <ellipse cx="16" cy="30" rx="10" ry="14" fill="#C4896A" opacity="0.7" transform="rotate(-15 16 30)"/>
+          <ellipse cx="34" cy="30" rx="10" ry="14" fill="#D4A088" opacity="0.7" transform="rotate(15 34 30)"/>
+          <ellipse cx="25" cy="22" rx="10" ry="14" fill="#EDD5C5" opacity="0.9"/>
+          <circle cx="25" cy="22" r="5" fill="#C4896A" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="modal-product-info">
+        <div class="cat" id="modal-cat">Wybierz kompozycję</div>
+        <h4 id="modal-name">Bukiet według wyboru</h4>
+        <div class="price-tag" id="modal-price">od 89 zł</div>
+      </div>
+    </div>
+ 
+    <!-- FORM STEP -->
+    <div id="form-step">
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Imię</label>
+            <input type="text" id="f-imie" placeholder="np. Anna" required>
+          </div>
+          <div class="form-group">
+            <label>Nazwisko</label>
+            <input type="text" id="f-nazwisko" placeholder="np. Kowalska" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Numer telefonu</label>
+          <input type="tel" id="f-tel" placeholder="+48 600 000 000" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail (opcjonalnie)</label>
+          <input type="email" id="f-email" placeholder="na potwierdzenie rezerwacji">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data odbioru</label>
+            <input type="date" id="f-data" required>
+          </div>
+          <div class="form-group">
+            <label>Godzina odbioru</label>
+            <select id="f-godzina">
+              <option value="">Wybierz godzinę</option>
+              <option>8:00</option><option>8:30</option>
+              <option>9:00</option><option>9:30</option>
+              <option>10:00</option><option>10:30</option>
+              <option>11:00</option><option>11:30</option>
+              <option>12:00</option><option>12:30</option>
+              <option>13:00</option><option>13:30</option>
+              <option>14:00</option><option>14:30</option>
+              <option>15:00</option><option>15:30</option>
+              <option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Dodatkowe życzenia (opcjonalnie)</label>
+          <textarea id="f-uwagi" rows="3" placeholder="np. kolor przewodni, okazja, dedykacja..."></textarea>
+        </div>
+        <div class="zadatek-box">
+          <strong>Opłata rezerwacyjna: 30 zł</strong>
+          <span>Bezzwrotna opłata rezerwacyjna potwierdzająca zamówienie. Reszta płatna przy odbiorze. Zamówienie jest potwierdzane SMS-em.</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal()">Anuluj</button>
+        <button class="btn btn-rose" onclick="goToPayment()">Przejdź do płatności →</button>
+      </div>
+    </div>
+ 
+    <!-- PAYMENT STEP -->
+    <div id="payment-step">
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--graphite-mid);margin-bottom:1.25rem">Wybierz metodę płatności dla opłaty rezerwacyjnej <strong>30 zł</strong>:</p>
+        <div class="payment-options">
+          <div class="pay-opt" onclick="selectPayment(this,'blik')">
+            <svg width="32" height="20" viewBox="0 0 80 30" fill="none"><rect width="80" height="30" rx="4" fill="#E8F5E9"/><text x="40" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#2E7D32" font-family="sans-serif">BLIK</text></svg>
+            <div class="pay-name">BLIK</div>
+            <div class="pay-sub">Kod 6-cyfrowy</div>
+          </div>
+          <div class="pay-opt" onclick="selectPayment(this,'przelew')">
+            <svg width="32" height="20" viewBox="0 0 32 20" fill="none"><rect width="32" height="20" rx="3" fill="#E3F2FD"/><rect x="3" y="8" width="26" height="2" rx="1" fill="#1565C0"/><rect x="3" y="12" width="16" height="2" rx="1" fill="#1565C0" opacity="0.5"/></svg>
+            <div class="pay-name">Przelew24</div>
+            <div class="pay-sub">Szybki przelew</div>
+          </div>
+          <div class="pay-opt" onclick="selectPayment(this,'karta')">
+            <svg width="32" height="20" viewBox="0 0 32 20" fill="none"><rect width="32" height="20" rx="3" fill="#EDE7F6"/><rect x="0" y="6" width="32" height="5" fill="#7E57C2" opacity="0.6"/><circle cx="24" cy="14" r="3" fill="#FF7043" opacity="0.7"/><circle cx="27" cy="14" r="3" fill="#FFCA28" opacity="0.7"/></svg>
+            <div class="pay-name">Karta</div>
+            <div class="pay-sub">Visa / Mastercard</div>
+          </div>
+        </div>
+ 
+        <div id="blik-input" style="display:none">
+          <div class="form-group">
+            <label>Kod BLIK</label>
+            <input type="text" id="blik-code" placeholder="123 456" maxlength="7" style="font-size:22px;letter-spacing:0.2em;text-align:center;font-weight:500">
+          </div>
+        </div>
+ 
+        <div style="border:1px solid var(--graphite-line);border-radius:var(--r);padding:1rem;margin-top:0.5rem">
+          <div class="summary-row"><span>Kompozycja</span><span id="sum-name">—</span></div>
+          <div class="summary-row"><span>Data odbioru</span><span id="sum-data">—</span></div>
+          <div class="summary-row"><span>Godzina</span><span id="sum-godzina">—</span></div>
+          <div class="summary-row"><span style="color:var(--rose)">Opłata rezerwacyjna</span><strong style="color:var(--rose)">30 zł</strong></div>
+        </div>
+        <p class="form-note" style="margin-top:0.75rem">Rezerwacja jest potwierdzana SMS-em i e-mailem w ciągu kilku minut. Pozostała kwota płatna przy odbiorze w sklepie.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="backToForm()">← Wróć</button>
+        <button class="btn btn-rose" id="pay-btn" onclick="simulatePayment()">Zapłać 30 zł</button>
+      </div>
+    </div>
+ 
+    <!-- SUCCESS -->
+    <div id="success-step" style="display:none">
+      <div class="success-screen">
+        <div class="success-icon">🌸</div>
+        <h3 class="serif">Rezerwacja potwierdzona!</h3>
+        <p style="margin-top:0.75rem">Dziękujemy! Wysłaliśmy potwierdzenie na Twój telefon i e-mail.<br><br>
+        Czekamy na Ciebie w <strong>ul. Kwiatowa 12, Gdynia</strong><br>w wybranym terminie.</p>
+        <button class="btn btn-rose" style="margin-top:2rem;display:inline-flex" onclick="closeModal()">Wróć na stronę</button>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+// ===== LOADER =====
+window.addEventListener('load',()=>{
+  setTimeout(()=>document.getElementById('page-loader').classList.add('hidden'),1400);
+});
+ 
+// ===== NAVBAR SCROLL =====
+const navbar=document.getElementById('navbar');
+const backTop=document.getElementById('back-top');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY;
+  navbar.classList.toggle('scrolled',y>60);
+  backTop.classList.toggle('visible',y>400);
+  // Active nav
+  const sections=['hero','about','services','inspiracje','opinie','kontakt'];
+  let current='hero';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&el.getBoundingClientRect().top<=100)current=id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.getAttribute('href')==='#'+current);
+  });
+});
+ 
+// ===== HAMBURGER =====
+const ham=document.getElementById('hamburger');
+const mobileNav=document.getElementById('mobile-nav');
+ham.addEventListener('click',()=>{
+  mobileNav.classList.toggle('open');
+  const spans=ham.querySelectorAll('span');
+  if(mobileNav.classList.contains('open')){
+    spans[0].style.transform='rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity='0';
+    spans[2].style.transform='rotate(-45deg) translate(5px,-5px)';
+  }else{
+    spans[0].style.transform='';
+    spans[1].style.opacity='';
+    spans[2].style.transform='';
+  }
+});
+mobileNav.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{
+  mobileNav.classList.remove('open');
+  ham.querySelectorAll('span').forEach(s=>{s.style.transform='';s.style.opacity='';});
+}));
+ 
+// ===== SCROLL REVEAL =====
+const revealObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObserver.unobserve(e.target);}});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+ 
+// ===== GALLERY DATA =====
+const flowers=[
+  {id:1,name:'Bukiet letni',cat:'zywe',catLabel:'Kwiaty żywe',price:'od 89 zł',color1:'#EDD5C5',color2:'#C4896A',tall:false,desc:'Lekka i radosna kompozycja pełna letnich barw.'},
+  {id:2,name:'Róże klasyczne',cat:'zywe',catLabel:'Kwiaty żywe',price:'od 120 zł',color1:'#F7EDE5',color2:'#D4A088',tall:true,desc:'Eleganckie czerwone lub kremowe róże — ponadczasowy klasyk.'},
+  {id:3,name:'Bukiet mieszany',cat:'zywe',catLabel:'Kwiaty żywe',price:'od 95 zł',color1:'#C8DDD0',color2:'#7A9E87',tall:false,desc:'Kolorowa mieszanka sezonowych kwiatów, pełna życia.'},
+  {id:4,name:'Kompozycja ślubna',cat:'slubne',catLabel:'Ślubne',price:'Wycena indywidualna',color1:'#FAF7F2',color2:'#EDD5C5',tall:true,desc:'Elegancki bukiet ślubny dopasowany do Twojej sukni i stylu.'},
+  {id:5,name:'Wianek ślubny',cat:'slubne',catLabel:'Ślubne',price:'od 150 zł',color1:'#EAF2EC',color2:'#7A9E87',tall:false,desc:'Wieniec z żywych kwiatów na głowę — delikatny i romantyczny.'},
+  {id:6,name:'Kwiaty mydlane',cat:'sztuczne',catLabel:'Kwiaty sztuczne',price:'od 75 zł',color1:'#F7EDE5',color2:'#C4896A',tall:false,desc:'Piękne kwiaty mydlane, trwałe i pachnące — idealny prezent.'},
+  {id:7,name:'Zestaw herbaty',cat:'prezenty',catLabel:'Zestawy prezentowe',price:'od 65 zł',color1:'#EAF2EC',color2:'#7A9E87',tall:false,desc:'Elegancki zestaw herbat w pięknym opakowaniu z kwiatowym akcentem.'},
+  {id:8,name:'Zestaw czekoladek',cat:'prezenty',catLabel:'Zestawy prezentowe',price:'od 80 zł',color1:'#EDD5C5',color2:'#C4896A',tall:true,desc:'Słodki zestaw belgijskich czekoladek z kwiatami — na każdą okazję.'},
+  {id:9,name:'Bukiet suchy',cat:'sztuczne',catLabel:'Kwiaty sztuczne',price:'od 85 zł',color1:'#F2EDE5',color2:'#B87A5C',tall:false,desc:'Suszony bukiet boho — modny, trwały i niepowtarzalny.'},
+];
+ 
+function flowerSVG(c1,c2,size=100){
+  const s=size;const cx=s/2,cy=s*0.4;
+  return `<svg width="${s}" height="${s*1.2}" viewBox="0 0 ${s} ${s*1.2}" fill="none">
+    <ellipse cx="${cx}" cy="${s*1.0}" rx="3" ry="${s*0.3}" fill="#7A9E87" opacity="0.65"/>
+    <ellipse cx="${cx-s*0.18}" cy="${s*0.55}" rx="${s*0.18}" ry="${s*0.28}" fill="${c2}" opacity="0.7" transform="rotate(-22 ${cx-s*0.18} ${s*0.55})"/>
+    <ellipse cx="${cx+s*0.18}" cy="${s*0.55}" rx="${s*0.18}" ry="${s*0.28}" fill="${c2}" opacity="0.7" transform="rotate(22 ${cx+s*0.18} ${s*0.55})"/>
+    <ellipse cx="${cx-s*0.08}" cy="${s*0.36}" rx="${s*0.18}" ry="${s*0.26}" fill="${c1}" opacity="0.85" transform="rotate(-50 ${cx-s*0.08} ${s*0.36})"/>
+    <ellipse cx="${cx+s*0.08}" cy="${s*0.36}" rx="${s*0.18}" ry="${s*0.26}" fill="${c1}" opacity="0.85" transform="rotate(50 ${cx+s*0.08} ${s*0.36})"/>
+    <ellipse cx="${cx}" cy="${s*0.3}" rx="${s*0.2}" ry="${s*0.28}" fill="${c1}" opacity="0.8"/>
+    <ellipse cx="${cx}" cy="${s*0.3}" rx="${s*0.14}" ry="${s*0.2}" fill="${c2}" opacity="0.7"/>
+    <circle cx="${cx}" cy="${s*0.3}" r="${s*0.08}" fill="#FAF7F2"/>
+  </svg>`;
+}
+ 
+function renderGallery(filter='all'){
+  const grid=document.getElementById('gallery');
+  const items=filter==='all'?flowers:flowers.filter(f=>f.cat===filter);
+  grid.innerHTML=items.map(f=>`
+    <div class="gallery-item${f.tall?' tall':''}" data-id="${f.id}" onclick="openModalForItem(${f.id})">
+      <div class="gallery-item-bg" style="background:linear-gradient(145deg,${f.color1},${f.color2}20)">
+        ${flowerSVG(f.color1,f.color2,f.tall?130:100)}
+      </div>
+      <span class="gallery-cat-badge">${f.catLabel}</span>
+      <div class="gallery-overlay">
+        <h4>${f.name}</h4>
+        <div class="price">${f.price}</div>
+        <button class="reserve-btn">Zarezerwuj</button>
+      </div>
+    </div>
+  `).join('');
+  // Re-apply observer
+  grid.querySelectorAll('.gallery-item').forEach((el,i)=>{
+    el.style.opacity='0';el.style.transform='translateY(20px)';
+    setTimeout(()=>{el.style.transition='all 0.5s ease';el.style.opacity='1';el.style.transform='none';},i*60);
+  });
+}
+ 
+function filterGallery(cat,btn){
+  document.querySelectorAll('.filt').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(cat);
+}
+ 
+// ===== MODAL =====
+let currentItem=null;
+function openModal(item=null){
+  currentItem=item;
+  const overlay=document.getElementById('modal-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow='hidden';
+  showFormStep();
+  if(item){
+    document.getElementById('modal-name').textContent=item.name;
+    document.getElementById('modal-cat').textContent=item.catLabel;
+    document.getElementById('modal-price').textContent=item.price;
+    document.getElementById('modal-thumb').innerHTML=flowerSVG(item.color1,item.color2,60);
+    document.getElementById('modal-thumb').style.background=`linear-gradient(145deg,${item.color1},${item.color2}30)`;
+  }else{
+    document.getElementById('modal-name').textContent='Bukiet według wyboru';
+    document.getElementById('modal-cat').textContent='Wybierz kompozycję';
+    document.getElementById('modal-price').textContent='od 89 zł';
+  }
+  // Set min date to tomorrow
+  const tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('f-data').min=tomorrow.toISOString().split('T')[0];
+}
+ 
+function openModalForItem(id){
+  const item=flowers.find(f=>f.id===id);
+  openModal(item);
+}
+ 
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('blik-code').value='';
+  document.querySelectorAll('.pay-opt').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('blik-input').style.display='none';
+  document.getElementById('success-step').style.display='none';
+  showFormStep();
+}
+ 
+document.getElementById('modal-overlay').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+ 
+function showFormStep(){
+  document.getElementById('form-step').style.display='block';
+  document.getElementById('payment-step').style.display='none';
+  document.getElementById('success-step').style.display='none';
+}
+ 
+function goToPayment(){
+  const imie=document.getElementById('f-imie').value.trim();
+  const tel=document.getElementById('f-tel').value.trim();
+  const data=document.getElementById('f-data').value;
+  const godzina=document.getElementById('f-godzina').value;
+  if(!imie||!tel||!data||!godzina){
+    alert('Proszę uzupełnić wszystkie wymagane pola: imię, telefon, datę i godzinę odbioru.');
+    return;
+  }
+  const name=currentItem?currentItem.name:'Bukiet według wyboru';
+  document.getElementById('sum-name').textContent=name;
+  document.getElementById('sum-data').textContent=new Date(data).toLocaleDateString('pl-PL',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('sum-godzina').textContent=godzina;
+  document.getElementById('form-step').style.display='none';
+  document.getElementById('payment-step').style.display='block';
+}
+ 
+function backToForm(){
+  document.getElementById('payment-step').style.display='none';
+  document.getElementById('form-step').style.display='block';
+}
+ 
+let selectedPayment=null;
+function selectPayment(el,type){
+  document.querySelectorAll('.pay-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPayment=type;
+  document.getElementById('blik-input').style.display=type==='blik'?'block':'none';
+}
+ 
+function simulatePayment(){
+  if(!selectedPayment){alert('Proszę wybrać metodę płatności.');return;}
+  if(selectedPayment==='blik'){
+    const code=document.getElementById('blik-code').value.replace(/\s/g,'');
+    if(code.length!==6||isNaN(code)){alert('Proszę podać prawidłowy 6-cyfrowy kod BLIK.');return;}
+  }
+  const btn=document.getElementById('pay-btn');
+  btn.textContent='Przetwarzanie…';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('payment-step').style.display='none';
+    document.getElementById('success-step').style.display='block';
+    btn.textContent='Zapłać 30 zł';btn.disabled=false;
+  },2000);
+}
+ 
+// Format BLIK input
+document.getElementById('blik-code').addEventListener('input',function(){
+  let v=this.value.replace(/\D/g,'').slice(0,6);
+  this.value=v.length>3?v.slice(0,3)+' '+v.slice(3):v;
+});
+ 
+// ===== INIT =====
+renderGallery();
+</script>
 </body>
 </html>
-
-
